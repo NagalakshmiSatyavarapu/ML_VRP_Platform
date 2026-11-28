@@ -1,0 +1,7 @@
+Metric,Conventional EA,ML-Assisted EA
+Best Distance,983.0,1140.0
+Average Distance,1117.6,1242.2
+Worst Distance,1218.0,1354.0
+Standard Deviation,76.78136347954351,70.89554131098639
+Average Runtime,1.000298519997159,12.710885879996932
+Feasibility Rate,100.0,100.0

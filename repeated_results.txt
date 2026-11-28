@@ -1,0 +1,62 @@
+
+========================================
+       REPEATED ML-VRP EXPERIMENT
+========================================
+Instance: A-n32-k5
+Runs: 10
+Population Size: 50
+Generations: 100
+
+========== RUN 1/10 ==========
+Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\test_repeated.py", line 121, in <module>
+    ml_result = ml_optimizer.run()
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\algorithms\evolutionary.py", line 502, in run
+    self.controller.select_operator(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        generation=generation,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\ml\operator_controller.py", line 323, in select_operator
+    self.calculate_operator_score(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        operator=operator,
+        ^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        recent_improvement=recent_improvement,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\ml\operator_controller.py", line 243, in calculate_operator_score
+    self.model.predict_proba(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        [features]
+        ^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\venv\Lib\site-packages\sklearn\ensemble\_forest.py", line 956, in predict_proba
+    Parallel(n_jobs=n_jobs, verbose=self.verbose, require="sharedmem")(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        delayed(_accumulate_prediction)(e.predict_proba, X, all_proba, lock)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        for e in self.estimators_
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\venv\Lib\site-packages\sklearn\utils\parallel.py", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ~~~~^^^^^^^^
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "C:\Users\HP\Desktop\ML-VRP-Platform\venv\Lib\site-packages\joblib\parallel.py", line 1822, in _retrieve
+    time.sleep(0.01)
+    ~~~~~~~~~~^^^^^^
+KeyboardInterrupt
+^C
